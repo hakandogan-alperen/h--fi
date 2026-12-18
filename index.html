@@ -5,103 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kişisel Müzik Odam</title>
     <style>
-        body {
-            background-color: #121212;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: #fff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 30px 15px;
-            margin: 0;
-            min-height: 100vh;
-            transition: background-image 0.4s ease;
-        }
-        /* Arka plan resmi koyuldugunda yazilarin okunmasi icin hafif karartma katmani */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            z-index: -1;
-        }
-        h1 { color: #1db954; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
-        .player-box {
-            width: 100%;
-            max-width: 720px;
-            aspect-ratio: 16/9;
-            background: #000;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            margin-bottom: 20px;
-        }
-        #ytplayer { width: 100%; height: 100%; }
-        .controls, .extra-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            width: 100%;
-            max-width: 720px;
-            margin-bottom: 15px;
-        }
-        input {
-            flex: 1;
-            min-width: 150px;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #444;
-            background: rgba(30, 30, 30, 0.9);
-            color: #fff;
-        }
-        button {
-            padding: 12px 16px;
-            border-radius: 8px;
-            border: none;
-            background: #1db954;
-            color: #000;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-        button:active { transform: scale(0.97); }
+        body { background-color: #121212; background-size: cover; background-position: center; background-attachment: fixed; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; min-height: 100vh; }
+        body::before { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: -1; }
+        h1 { color: #1db954; margin-bottom: 20px; cursor: pointer; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .player-box { width: 100%; max-width: 720px; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); margin-bottom: 20px; }
+        #ytplayer { width: 100%; height: 100%; border: none; }
+        .controls, .extra-controls { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 720px; margin-bottom: 15px; }
+        input { flex: 1; min-width: 150px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: rgba(30,30,30,0.9); color: #fff; }
+        button { padding: 12px 16px; border-radius: 8px; border: none; background: #1db954; color: #000; font-weight: bold; cursor: pointer; }
         .btn-sec { background: #333; color: #fff; border: 1px solid #555; }
         .btn-sec:hover { background: #444; }
         .playlist { width: 100%; max-width: 720px; list-style: none; padding: 0; }
-        .playlist li {
-            background: rgba(30, 30, 30, 0.88);
-            backdrop-filter: blur(5px);
-            padding: 14px 18px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 4px solid transparent;
-        }
-        .playlist li:hover { background: rgba(50, 50, 50, 0.95); }
-        .playlist li.aktif { border-left: 4px solid #1db954; background: rgba(29, 185, 84, 0.18); }
+        .playlist li { background: rgba(30,30,30,0.88); padding: 14px 18px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid transparent; }
+        .playlist li:hover { background: rgba(50,50,50,0.95); }
+        .playlist li.aktif { border-left: 4px solid #1db954; background: rgba(29,185,84,0.18); }
         .sil-btn { background: #e53935; color: #fff; padding: 5px 10px; font-size: 12px; margin-left: 10px; }
     </style>
 </head>
 <body>
-
-    <h1 id="baslik" onclick="baslikDegistir()" title="Değiştirmek için tıkla" style="cursor:pointer;">🎧 Kişisel Müzik Odam</h1>
-
-    <div class="player-box">
-        <div id="ytplayer"></div>
-    </div>
-
+    <h1 id="baslik" onclick="baslikDegistir()" title="Değiştirmek için tıkla">🎧 Kişisel Müzik Odam</h1>
+    <div class="player-box"><div id="ytplayer"></div></div>
     <div class="controls">
         <input type="text" id="adInput" placeholder="Şarkı adı (İsteğe bağlı)" style="max-width: 180px;">
         <input type="text" id="linkInput" placeholder="YouTube linkini buraya yapıştır...">
         <button onclick="sarkiEkle()">Listeye Ekle</button>
     </div>
-
     <div class="extra-controls">
         <button class="btn-sec" onclick="arkaPlanSec()">🖼️ Arka Plan Resmi Seç</button>
         <button class="btn-sec" onclick="arkaPlanSifirla()">🌑 Arka Planı Sıfırla</button>
@@ -109,22 +37,18 @@
         <button class="btn-sec" onclick="listeIceAktar()">📥 Liste Yükle</button>
         <input type="file" id="bgFile" accept="image/*" style="display:none" onchange="resimYukle(event)">
     </div>
-
     <ul class="playlist" id="playlist"></ul>
-
     <script>
         const varsayilan = [{ id: 'BX_iVb1s7p8', ad: 'Crystal Clear Sound Test | Ultimate Audiophile Quality' }];
         let sarkilar = JSON.parse(localStorage.getItem('benimListem')) || varsayilan;
         let suAnkiIndex = 0;
         let player;
 
-        // Kayitli arka plan ve basligi yukle
         const kayitliBg = localStorage.getItem('ozelArkaPlan');
         if (kayitliBg) document.body.style.backgroundImage = `url('${kayitliBg}')`;
         const kayitliBaslik = localStorage.getItem('ozelBaslik');
         if (kayitliBaslik) document.getElementById('baslik').innerText = kayitliBaslik;
 
-        // YouTube IFrame API'yi yukle (Sarki bitince otomatik gecis icin)
         const tag = document.createElement('script');
         tag.src = ["https://", "www.youtube", ".com/iframe_api"].join("");
         document.head.appendChild(tag);
@@ -134,12 +58,7 @@
                 videoId: sarkilar.length > 0 ? sarkilar[0].id : 'BX_iVb1s7p8',
                 playerVars: { 'autoplay': 0, 'rel': 0 },
                 events: {
-                    'onStateChange': function(event) {
-                        // Video bittiginde (0) otomatik siradakine gec
-                        if (event.data === YT.PlayerState.ENDED) {
-                            siradakiSarki();
-                        }
-                    }
+                    'onStateChange': function(e) { if (e.data === 0) siradakiSarki(); }
                 }
             });
         }
@@ -150,47 +69,36 @@
             sarkilar.forEach((s, i) => {
                 const li = document.createElement('li');
                 if (i === suAnkiIndex) li.classList.add('aktif');
-                li.innerHTML = `
-                    <span onclick="calIndex(${i})" style="flex:1;">${i === suAnkiIndex ? '🔊' : '🎵'} ${s.ad}</span>
-                    <div>
-                        <span onclick="calIndex(${i})">▶️ Çal</span>
-                        <button class="sil-btn" onclick="sarkiSil(${i})">Sil</button>
-                    </div>
-                `;
+                li.innerHTML = `<span onclick="calIndex(${i})" style="flex:1;">${i === suAnkiIndex ? '🔊' : '🎵'} ${s.ad}</span><div><span onclick="calIndex(${i})">▶️ Çal</span><button class="sil-btn" onclick="sarkiSil(${i})">Sil</button></div>`;
                 ul.appendChild(li);
             });
             localStorage.setItem('benimListem', JSON.stringify(sarkilar));
         }
 
-        function calIndex(index) {
-            if (index < 0 || index >= sarkilar.length) return;
-            suAnkiIndex = index;
-            if (player && player.loadVideoById) {
-                player.loadVideoById(sarkilar[index].id);
-            }
+        function calIndex(i) {
+            if (i < 0 || i >= sarkilar.length) return;
+            suAnkiIndex = i;
+            if (player && player.loadVideoById) player.loadVideoById(sarkilar[i].id);
             listeyiCiz();
         }
 
         function siradakiSarki() {
-            if (sarkilar.length === 0) return;
-            let sonraki = (suAnkiIndex + 1) % sarkilar.length;
-            calIndex(sonraki);
+            if (sarkilar.length > 0) calIndex((suAnkiIndex + 1) % sarkilar.length);
         }
 
         function videoIdBul(url) {
-            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
-            return (match && match[2].length === 11) ? match[2] : null;
+            const m = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+            return (m && m[2].length === 11) ? m[2] : null;
         }
 
         function sarkiEkle() {
             const link = document.getElementById('linkInput');
             const ad = document.getElementById('adInput');
             const id = videoIdBul(link.value);
-            if (!id) { alert("Geçerli bir YouTube linki gir dostum!"); return; }
+            if (!id) { alert("Geçerli bir YouTube linki gir!"); return; }
             sarkilar.push({ id: id, ad: ad.value.trim() || "Eklenen Parça (" + id + ")" });
             calIndex(sarkilar.length - 1);
-            link.value = "";
-            ad.value = "";
+            link.value = ""; ad.value = "";
         }
 
         function sarkiSil(i) {
@@ -199,25 +107,17 @@
             listeyiCiz();
         }
 
-        // Arka plan secme (Bilgisayardan dosya secerek)
-        function arkaPlanSec() {
-            document.getElementById('bgFile').click();
-        }
+        function arkaPlanSec() { document.getElementById('bgFile').click(); }
 
-        function resimYukle(event) {
-            const file = event.target.files[0];
+        function resimYukle(e) {
+            const file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const resimVerisi = e.target.result;
-                document.body.style.backgroundImage = `url('${resimVerisi}')`;
-                try {
-                    localStorage.setItem('ozelArkaPlan', resimVerisi);
-                } catch (err) {
-                    alert("Resim çok büyük olduğu için hafızaya kaydedilemedi, daha küçük boyutlu bir görsel seçebilirsin.");
-                }
+            const r = new FileReader();
+            r.onload = function(ev) {
+                document.body.style.backgroundImage = `url('${ev.target.result}')`;
+                try { localStorage.setItem('ozelArkaPlan', ev.target.result); } catch (err) { alert("Resim boyutu büyük olduğu için kaydedilemedi, daha küçük bir görsel seçebilirsin."); }
             };
-            reader.readAsDataURL(file);
+            r.readAsDataURL(file);
         }
 
         function arkaPlanSifirla() {
@@ -225,7 +125,6 @@
             localStorage.removeItem('ozelArkaPlan');
         }
 
-        // Baslik degistirme
         function baslikDegistir() {
             const yeni = prompt("Yeni sayfa başlığını yaz:", document.getElementById('baslik').innerText);
             if (yeni && yeni.trim() !== "") {
@@ -234,24 +133,20 @@
             }
         }
 
-        // Baska cihaza aktarim
         function listeDisaAktar() {
-            const kod = JSON.stringify(sarkilar);
-            navigator.clipboard.writeText(kod).then(() => {
-                alert("Tüm şarkı listen kopyalandı! Başka bir cihazda 'Liste Yükle' butonuna basıp yapıştırabilirsin.");
-            });
+            navigator.clipboard.writeText(JSON.stringify(sarkilar)).then(() => alert("Liste kopyalandı!"));
         }
 
         function listeIceAktar() {
-            const veri = prompt("Kopyaladığın liste kodunu buraya yapıştır:");
+            const veri = prompt("Kopyaladığın liste kodunu yapıştır:");
             if (!veri) return;
             try {
-                const yeniListe = JSON.parse(veri);
-                if (Array.isArray(yeniListe)) {
-                    sarkilar = yeniListe;
-                    suAnkiIndex = 0;
-                    listeyiCiz();
-                    calIndex(0);
-                    alert("Liste başarıyla yüklendi!");
-                }
-            } catch (e) {
+                const l = JSON.parse(veri);
+                if (Array.isArray(l)) { sarkilar = l; suAnkiIndex = 0; listeyiCiz(); calIndex(0); }
+            } catch (e) { alert("Hatalı kod!"); }
+        }
+
+        listeyiCiz();
+    </script>
+</body>
+</html>
