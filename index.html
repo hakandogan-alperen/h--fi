@@ -24,7 +24,8 @@ li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sil{backgrou
 <div class="row"><button class="sec" id="shf" onclick="shfDeg()">🔀 Karışık: Kapalı</button><button class="sec" id="tmr" onclick="tmrAc()">⏱️ Zamanlayıcı</button><button class="sec" id="tma" onclick="tmaDeg()">🎨 Renk</button><button class="sec" id="mic" onclick="micAc()">🎙️ Canlı</button><button class="sec" onclick="bgSec()">🖼️ Fotoğraf</button><button class="sec" id="bgM" onclick="bgMod()">🧩 Kolaj</button><button class="sec" onclick="bgSif()">🌑 Sıfırla</button><button class="sec" onclick="disa()">📤 Kopyala</button><button class="sec" onclick="ice()">📥 Yükle</button><input type="file" id="bgF" accept="image/*" style="display:none" onchange="resYuk(event)"></div>
 <ul id="lst"></ul>
 <script>
-let srk=JSON.parse(localStorage.getItem('benimListem'))||[{id:'BX_iVb1s7p8',ad:'Crystal Clear Sound Test'}],idx=0,plr,ply=false,mc=false,an,da,tI=parseInt(localStorage.getItem('vuTema'))||0,bgK=(localStorage.getItem('bgKolaj')!=='false'),kr=false,kSn=0,tIn=null;
+const VARS=[{"id":"BX_iVb1s7p8","ad":"Crystal Clear Sound Test | Ultimate Audiophile Quality"},{"id":"XLEmwPUT_sI","ad":"Eklenen Parça (XLEmwPUT_sI)"},{"id":"l5TMjYj-8MQ","ad":"Eklenen Parça (l5TMjYj-8MQ)"},{"id":"kBUWSJhzTD4","ad":"Eklenen Parça (kBUWSJhzTD4)"},{"id":"4AWJBMawRZk","ad":"Eklenen Parça (4AWJBMawRZk)"},{"id":"yzTuBuRdAyA","ad":"808 basss"},{"id":"oOT2-OTebx0","ad":"LİMİT YOK"},{"id":"JYeTOFkS3L0","ad":"CAZZ"},{"id":"REGGYO7fid4","ad":"DÜŞEN BİR YAPRAK"},{"id":"T6fEY6sTDHw","ad":"İSTANBUL SOKAKLAR"},{"id":"shTy7opKaNE","ad":"BİR GARİB YOLCUYUM"},{"id":"XIF06YKjKCA","ad":"HAN SARHOŞ HANCI SARHOŞ"},{"id":"sqanQrZVB04","ad":"bir kadın tanıdım müslüm"},{"id":"C2o7rrbEtSw","ad":"TÜRKCE POP"},{"id":"lsGC9GwgYVg","ad":"FIRANSIZ"}];
+let srk=JSON.parse(localStorage.getItem('benimListem'))||VARS,idx=0,plr,ply=false,mc=false,an,da,tI=parseInt(localStorage.getItem('vuTema'))||0,bgK=(localStorage.getItem('bgKolaj')!=='false'),kr=false,kSn=0,tIn=null;
 const T=[{ad:'Klasik',a:'#00e676',o:'#ffea00',u:'#ff1744'},{ad:'Neon',a:'#00e5ff',o:'#d500f9',u:'#ff1744'},{ad:'Altın',a:'#ff9100',o:'#ffd740',u:'#ff3d00'},{ad:'Buz',a:'#2979ff',o:'#00e5ff',u:'#fff'}];
 document.getElementById('tma').innerText='🎨 '+T[tI].ad;
 function tmaDeg(){tI=(tI+1)%T.length;localStorage.setItem('vuTema',tI);document.getElementById('tma').innerText='🎨 '+T[tI].ad}
@@ -48,8 +49,4 @@ function sil(i){srk.splice(i,1);if(idx>=srk.length)idx=0;ciz()}
 function bgSec(){document.getElementById('bgF').click()}
 function resYuk(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,500/im.width);c.width=im.width*sc;c.height=im.height*sc;const cx=c.getContext('2d');cx.fillStyle='#111';cx.fillRect(0,0,c.width,c.height);cx.strokeStyle='rgba(255,255,255,0.28)';cx.lineWidth=8;cx.drawImage(im,6,6,c.width-12,c.height-12);cx.strokeRect(4,4,c.width-8,c.height-8);const d=c.toDataURL('image/jpeg',0.82);document.body.style.backgroundImage=`url('${d}')`;localStorage.setItem('ozelArkaPlan',d)};im.src=ev.target.result};r.readAsDataURL(f)}
 function bgSif(){document.body.style.backgroundImage="none";localStorage.removeItem('ozelArkaPlan')}
-function bslDeg(){const y=prompt("Yeni başlık:",document.getElementById('bsl').innerText);if(y&&y.trim()){document.getElementById('bsl').innerText=y.trim();localStorage.setItem('ozelBaslik',y.trim())}}
-function disa(){navigator.clipboard.writeText(JSON.stringify(srk)).then(()=>alert("Kopyalandı!"))}
-function ice(){const v=prompt("Kodu yapıştır:");if(v)try{const l=JSON.parse(v);if(Array.isArray(l)){srk=l;idx=0;ciz();cal(0)}}catch(e){alert("Hatalı!")}}
-ciz();
-</script></body></html>
+
