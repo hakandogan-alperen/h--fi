@@ -1,58 +1,55 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Kişisel Müzik Odam</title>
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Müzik Odam</title>
 <style>
-body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:25px 15px;margin:0;min-height:100vh}
+body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 12px;margin:0;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:-1}
-h1{color:#1db954;margin-bottom:20px;cursor:pointer;background:rgba(0,0,0,.6);padding:8px 20px;border-radius:12px}
-.stage{display:flex;align-items:stretch;justify-content:center;gap:16px;width:100%;max-width:860px;margin-bottom:14px}
-.vu-panel{width:38px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:4px}
-.vu-led{width:100%;height:100%;border-radius:3px;background:#222;transition:background .06s}
+h1{color:#1db954;margin-bottom:16px;cursor:pointer;background:rgba(0,0,0,.6);padding:8px 18px;border-radius:12px}
+.stage{display:flex;align-items:stretch;justify-content:center;gap:14px;width:100%;max-width:860px;margin-bottom:12px}
+.vu-panel{width:36px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:8px 5px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:4px}
+.vu-led{width:100%;height:100%;border-radius:3px;background:#222}
 .vu-label{text-align:center;font-size:11px;font-weight:bold;color:#888;margin-top:4px}
 .player-box{flex:1;max-width:720px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 #ytplayer{width:100%;height:100%;border:none}
-.eq-box{width:100%;max-width:860px;height:52px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:8px 14px;box-sizing:border-box;display:flex;align-items:flex-end;gap:6px;margin-bottom:18px}
+.eq-box{width:100%;max-width:860px;height:48px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 12px;box-sizing:border-box;display:flex;align-items:flex-end;gap:5px;margin-bottom:14px}
 .eq-bar{flex:1;height:6%;background:#00e676;border-radius:3px 3px 0 0;transition:height .08s}
-.controls,.extra-controls{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:860px;margin-bottom:14px}
-input{flex:1;min-width:140px;padding:12px;border-radius:8px;border:1px solid #444;background:rgba(25,25,25,.92);color:#fff}
-button{padding:11px 14px;border-radius:8px;border:none;background:#1db954;color:#000;font-weight:bold;cursor:pointer}
-.btn-sec{background:rgba(35,35,35,.92);color:#fff;border:1px solid #555}
-.btn-on{background:#1db954!important;color:#000!important;border-color:#1db954!important}
-.btn-mic-aktif{background:#e53935!important;color:#fff!important}
+.controls,.extra{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:860px;margin-bottom:12px}
+input{flex:1;min-width:130px;padding:11px;border-radius:8px;border:1px solid #444;background:rgba(25,25,25,.92);color:#fff}
+button{padding:10px 13px;border-radius:8px;border:none;background:#1db954;color:#000;font-weight:bold;cursor:pointer}
+.btn-sec{background:rgba(35,35,35,.92);color:#fff;border:1px solid #555}.btn-on{background:#1db954!important;color:#000!important}.btn-mic{background:#e53935!important;color:#fff!important}
 .playlist{width:100%;max-width:860px;list-style:none;padding:0}
-.playlist li{background:rgba(25,25,25,.9);padding:14px 18px;margin-bottom:10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}
+.playlist li{background:rgba(25,25,25,.9);padding:12px 16px;margin-bottom:8px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}
 .playlist li.aktif{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}
-.sil-btn{background:#e53935;color:#fff;padding:5px 10px;font-size:12px;margin-left:10px}
-</style>
-</head>
-<body>
-<h1 id="baslik" onclick="baslikDegistir()">🎧 Kişisel Müzik Odam</h1>
-<div class="stage"><div class="vu-panel" id="vuLeft"><div class="vu-label">L</div></div><div class="player-box"><div id="ytplayer"></div></div><div class="vu-panel" id="vuRight"><div class="vu-label">R</div></div></div>
-<div class="eq-box" id="eqBox"></div>
-<div class="controls"><input type="text" id="adInput" placeholder="Şarkı adı" style="max-width:160px"><input type="text" id="linkInput" placeholder="YouTube linkini yapıştır..."><button onclick="sarkiEkle()">Listeye Ekle</button></div>
-<div class="extra-controls"><button class="btn-sec" id="shufBtn" onclick="karisikDegistir()">🔀 Karışık: Kapalı</button><button class="btn-sec" id="tmrBtn" onclick="zamanlayiciAc()">⏱️ Zamanlayıcı</button><button class="btn-sec" id="temaBtn" onclick="temaDegistir()">🎨 Renk</button><button class="btn-sec" id="micBtn" onclick="mikrofonModu()">🎙️ Canlı Ses</button><button class="btn-sec" onclick="arkaPlanSec()">🖼️ Fotoğraf</button><button class="btn-sec" id="bgModBtn" onclick="bgModDegistir()">🧩 10cm Kolaj</button><button class="btn-sec" onclick="arkaPlanSifirla()">🌑 Sıfırla</button><button class="btn-sec" onclick="listeDisaAktar()">📤 Kopyala</button><button class="btn-sec" onclick="listeIceAktar()">📥 Yükle</button><input type="file" id="bgFile" accept="image/*" style="display:none" onchange="resimYukle(event)"></div>
-<ul class="playlist" id="playlist"></ul>
+.sil{background:#e53935;color:#fff;padding:4px 9px;font-size:12px;margin-left:8px}
+</style></head><body>
+<h1 id="bsl" onclick="bslDeg()">🎧 Kişisel Müzik Odam</h1>
+<div class="stage"><div class="vu-panel" id="vuL"><div class="vu-label">L</div></div><div class="player-box"><div id="ytplayer"></div></div><div class="vu-panel" id="vuR"><div class="vu-label">R</div></div></div>
+<div class="eq-box" id="eqB"></div>
+<div class="controls"><input id="adIn" placeholder="Şarkı adı" style="max-width:150px"><input id="lnkIn" placeholder="YouTube linki yapıştır..."><button onclick="ekle()">Ekle</button></div>
+<div class="extra"><button class="btn-sec" id="shf" onclick="shfDeg()">🔀 Karışık: Kapalı</button><button class="btn-sec" id="tmr" onclick="tmrAc()">⏱️ Zamanlayıcı</button><button class="btn-sec" id="tma" onclick="tmaDeg()">🎨 Renk</button><button class="btn-sec" id="mic" onclick="micAc()">🎙️ Canlı Ses</button><button class="btn-sec" onclick="bgSec()">🖼️ Fotoğraf</button><button class="btn-sec" id="bgM" onclick="bgMod()">🧩 10cm Kolaj</button><button class="btn-sec" onclick="bgSif()">🌑 Sıfırla</button><button class="btn-sec" onclick="disa()">📤 Kopyala</button><button class="btn-sec" onclick="ice()">📥 Yükle</button><input type="file" id="bgF" accept="image/*" style="display:none" onchange="resYuk(event)"></div>
+<ul class="playlist" id="lst"></ul>
 <script>
-let sarkilar=JSON.parse(localStorage.getItem('benimListem'))||[{id:'BX_iVb1s7p8',ad:'Crystal Clear Sound Test'}],idx=0,player,play=false,mic=false,an,da,tIdx=parseInt(localStorage.getItem('vuTema'))||0,bgKolaj=(localStorage.getItem('bgKolaj')!=='false'),karisik=false,kalanSn=0,tmrInt=null;
+let srk=JSON.parse(localStorage.getItem('benimListem'))||[{id:'BX_iVb1s7p8',ad:'Crystal Clear Sound Test'}],idx=0,plr,ply=false,mc=false,an,da,tI=parseInt(localStorage.getItem('vuTema'))||0,bgK=(localStorage.getItem('bgKolaj')!=='false'),kr=false,kSn=0,tIn=null;
 const T=[{ad:'Klasik',a:'#00e676',o:'#ffea00',u:'#ff1744'},{ad:'Neon',a:'#00e5ff',o:'#d500f9',u:'#ff1744'},{ad:'Altın',a:'#ff9100',o:'#ffd740',u:'#ff3d00'},{ad:'Buz',a:'#2979ff',o:'#00e5ff',u:'#fff'}];
-document.getElementById('temaBtn').innerText='🎨 '+T[tIdx].ad;
-function temaDegistir(){tIdx=(tIdx+1)%T.length;localStorage.setItem('vuTema',tIdx);document.getElementById('temaBtn').innerText='🎨 '+T[tIdx].ad}
-function karisikDegistir(){karisik=!karisik;const b=document.getElementById('shufBtn');b.classList.toggle('btn-on',karisik);b.innerText=karisik?'🔀 Karışık: Açık':'🔀 Karışık: Kapalı'}
-function zamanlayiciAc(){const b=document.getElementById('tmrBtn');if(tmrInt){clearInterval(tmrInt);tmrInt=null;kalanSn=0;b.classList.remove('btn-on');b.innerText='⏱️ Zamanlayıcı';return}const dk=parseInt(prompt("Kaç dakika sonra müzik dursun?","30"));if(!dk||dk<=0)return;kalanSn=dk*60;b.classList.add('btn-on');tmrInt=setInterval(()=>{kalanSn--;const m=Math.floor(kalanSn/60),s=kalanSn%60;b.innerText=`⏱️ ${m}:${s<10?'0'+s:s}`;if(kalanSn<=0){clearInterval(tmrInt);tmrInt=null;if(player&&player.pauseVideo)player.pauseVideo();b.classList.remove('btn-on');b.innerText='⏱️ Zamanlayıcı'}},1000)}
-['vuLeft','vuRight'].forEach(id=>{const p=document.getElementById(id);for(let i=0;i<18;i++)p.innerHTML+='<div class="vu-led"></div>'});
-const eqB=document.getElementById('eqBox');for(let i=0;i<16;i++)eqB.innerHTML+='<div class="eq-bar"></div>';const bars=eqB.querySelectorAll('.eq-bar');
-function vu(id,s){const t=T[tIdx],ls=document.getElementById(id).querySelectorAll('.vu-led'),a=Math.round((s/100)*18);ls.forEach((l,i)=>{l.style.background=i<a?(i>=15?t.u:i>=11?t.o:t.a):'#222';l.style.boxShadow=i<a?'0 0 7px '+l.style.background:'none'})}
-let sH=0,rH=0;setInterval(()=>{const t=T[tIdx];if(mic&&an){an.getByteFrequencyData(da);let b=0,z=0;for(let i=0;i<15;i++)b+=da[i];for(let i=15;i<40;i++)z+=da[i];sH=Math.min(100,(b/15)*.65);rH=Math.min(100,(z/25)*.85);bars.forEach((r,i)=>{const v=Math.min(100,(da[i*2]/255)*100);r.style.height=Math.max(6,v)+'%';r.style.background=v>80?t.u:v>50?t.o:t.a})}else if(play){const v=Math.random()>.72?65+Math.random()*35:25+Math.random()*45;sH=v;rH=Math.max(15,Math.min(100,v+(Math.random()*24-12)));bars.forEach((r,i)=>{const h=Math.max(8,Math.min(100,(Math.sin(Date.now()/140+i*.7)*25+35)+Math.random()*45));r.style.height=h+'%';r.style.background=h>80?t.u:h>55?t.o:t.a})}else{sH=Math.max(0,sH-15);rH=Math.max(0,rH-15);bars.forEach(r=>{r.style.height='6%';r.style.background=t.a})}vu('vuLeft',sH);vu('vuRight',rH)},75);
-async function mikrofonModu(){const b=document.getElementById('micBtn');if(mic){mic=false;b.classList.remove('btn-mic-aktif');b.innerText='🎙️ Canlı Ses';return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),cx=new(window.AudioContext||window.webkitAudioContext)(),sr=cx.createMediaStreamSource(st);an=cx.createAnalyser();an.fftSize=128;sr.connect(an);da=new Uint8Array(an.frequencyBinCount);mic=true;b.classList.add('btn-mic-aktif');b.innerText='🔴 Canlı Aktif'}catch(e){alert("Mikrofon izni verilmedi!")}}
-function bgStil(){const b=document.getElementById('bgModBtn');document.body.style.backgroundSize=bgKolaj?'300px':'cover';document.body.style.backgroundRepeat=bgKolaj?'repeat':'no-repeat';b.innerText=bgKolaj?'🧩 10cm Kolaj':'🖼️ Tam Ekran'}
-function bgModDegistir(){bgKolaj=!bgKolaj;localStorage.setItem('bgKolaj',bgKolaj);bgStil()}bgStil();
+document.getElementById('tma').innerText='🎨 '+T[tI].ad;
+function tmaDeg(){tI=(tI+1)%T.length;localStorage.setItem('vuTema',tI);document.getElementById('tma').innerText='🎨 '+T[tI].ad}
+function shfDeg(){kr=!kr;const b=document.getElementById('shf');b.classList.toggle('btn-on',kr);b.innerText=kr?'🔀 Karışık: Açık':'🔀 Karışık: Kapalı'}
+function tmrAc(){const b=document.getElementById('tmr');if(tIn){clearInterval(tIn);tIn=null;b.classList.remove('btn-on');b.innerText='⏱️ Zamanlayıcı';return}const d=parseInt(prompt("Kaç dakika sonra dursun?","30"));if(!d||d<=0)return;kSn=d*60;b.classList.add('btn-on');tIn=setInterval(()=>{kSn--;const m=Math.floor(kSn/60),s=kSn%60;b.innerText=`⏱️ ${m}:${s<10?'0'+s:s}`;if(kSn<=0){clearInterval(tIn);tIn=null;if(plr&&plr.pauseVideo)plr.pauseVideo();b.classList.remove('btn-on');b.innerText='⏱️ Zamanlayıcı'}},1000)}
+['vuL','vuR'].forEach(id=>{const p=document.getElementById(id);for(let i=0;i<18;i++)p.innerHTML+='<div class="vu-led"></div>'});
+const eqB=document.getElementById('eqB');for(let i=0;i<16;i++)eqB.innerHTML+='<div class="eq-bar"></div>';const bars=eqB.querySelectorAll('.eq-bar');
+function vu(id,s){const t=T[tI],ls=document.getElementById(id).querySelectorAll('.vu-led'),a=Math.round((s/100)*18);ls.forEach((l,i)=>{l.style.background=i<a?(i>=15?t.u:i>=11?t.o:t.a):'#222';l.style.boxShadow=i<a?'0 0 6px '+l.style.background:'none'})}
+let sH=0,rH=0;setInterval(()=>{const t=T[tI];if(mc&&an){an.getByteFrequencyData(da);let b=0,z=0;for(let i=0;i<15;i++)b+=da[i];for(let i=15;i<40;i++)z+=da[i];sH=Math.min(100,(b/15)*.65);rH=Math.min(100,(z/25)*.85);bars.forEach((r,i)=>{const v=Math.min(100,(da[i*2]/255)*100);r.style.height=Math.max(6,v)+'%';r.style.background=v>80?t.u:v>50?t.o:t.a})}else if(ply){const v=Math.random()>.72?65+Math.random()*35:25+Math.random()*45;sH=v;rH=Math.max(15,Math.min(100,v+(Math.random()*24-12)));bars.forEach((r,i)=>{const h=Math.max(8,Math.min(100,(Math.sin(Date.now()/140+i*.7)*25+35)+Math.random()*45));r.style.height=h+'%';r.style.background=h>80?t.u:h>55?t.o:t.a})}else{sH=Math.max(0,sH-15);rH=Math.max(0,rH-15);bars.forEach(r=>{r.style.height='6%';r.style.background=t.a})}vu('vuL',sH);vu('vuR',rH)},75);
+async function micAc(){const b=document.getElementById('mic');if(mc){mc=false;b.classList.remove('btn-mic');b.innerText='🎙️ Canlı Ses';return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),cx=new(window.AudioContext||window.webkitAudioContext)(),sr=cx.createMediaStreamSource(st);an=cx.createAnalyser();an.fftSize=128;sr.connect(an);da=new Uint8Array(an.frequencyBinCount);mc=true;b.classList.add('btn-mic');b.innerText='🔴 Canlı Aktif'}catch(e){alert("Mikrofon izni verilmedi!")}}
+function bgStil(){const b=document.getElementById('bgM');document.body.style.backgroundSize=bgK?'300px':'cover';document.body.style.backgroundRepeat=bgK?'repeat':'no-repeat';b.innerText=bgK?'🧩 10cm Kolaj':'🖼️ Tam Ekran'}
+function bgMod(){bgK=!bgK;localStorage.setItem('bgKolaj',bgK);bgStil()}bgStil();
 if(localStorage.getItem('ozelArkaPlan'))document.body.style.backgroundImage=`url('${localStorage.getItem('ozelArkaPlan')}')`;
-if(localStorage.getItem('ozelBaslik'))document.getElementById('baslik').innerText=localStorage.getItem('ozelBaslik');
+if(localStorage.getItem('ozelBaslik'))document.getElementById('bsl').innerText=localStorage.getItem('ozelBaslik');
 const tg=document.createElement('script');tg.src=["https://","www.youtube",".com/iframe_api"].join("");document.head.appendChild(tg);
-function onYouTubeIframeAPIReady(){player=new YT.Player('ytplayer',{videoId:sarkilar.length?sarkilar[0].id:'BX_iVb1s7p8',playerVars:{autoplay:0,rel:0},events:{onStateChange:e=>{play=(e.data===1);if(e.data===0&&sarkilar.length){let nxt=karisik&&sarkilar.length>1?Math.floor(Math.random()*sarkilar.length):(idx+1)%sarkilar.length;calIndex(nxt)}}}})}
-function ciz(){const ul=document.getElementById('playlist');ul.innerHTML='';sarkilar.forEach((s,i)=>{ul.innerHTML+=`<li class="${i===idx?'aktif':''}"><span onclick="calIndex(${i})" style="flex:1">${i===idx?'🔊':'🎵'} ${s.ad}</span><div><span onclick="calIndex(${i})">▶️ Çal</span><button class="sil-btn" onclick="sil(${i})">Sil</button></div></li>`});localStorage.setItem('benimListem',JSON.stringify(sarkilar))}
-function calIndex(i){if(i>=0&&i<sarkilar.length){idx=i;if(player&&player.loadVideoById)player.loadVideoById(sarkilar[i].id);ciz()}}
-function sarkiEkle(){const l=document.getElementById('linkInput'),a=document.getElementById('adInput'),m=l.value.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/),id=(m&&m[2].length===11)?m[2]:null;if(!id)return alert("Geçerli bir link gir!");sarkilar.push({id:id,ad:a.value.trim()||"Parça ("+id+")"});calIndex(sarkilar.length-1);l.value="";a.value=""}
-function sil(i){sarkilar.splice(i,1);if(idx>=sarkilar.length)idx=0;ciz()}
+function onYouTubeIframeAPIReady(){plr=new YT.Player('ytplayer',{videoId:srk.length?srk[0].id:'BX_iVb1s7p8',playerVars:{autoplay:0,rel:0},events:{onStateChange:e=>{ply=(e.data===1);if(e.data===0&&srk.length)cal(kr&&srk.length>1?Math.floor(Math.random()*srk.length):(idx+1)%srk.length)}}})}
+function ciz(){const ul=document.getElementById('lst');ul.innerHTML='';srk.forEach((s,i)=>{ul.innerHTML+=`<li class="${i===idx?'aktif':''}"><span onclick="cal(${i})" style="flex:1">${i===idx?'🔊':'🎵'} ${s.ad}</span><div><span onclick="cal(${i})">▶️ Çal</span><button class="sil" onclick="sil(${i})">Sil</button></div></li>`});localStorage.setItem('benimListem',JSON.stringify(srk))}
+function cal(i){if(i>=0&&i<srk.length){idx=i;if(plr&&plr.loadVideoById)plr.loadVideoById(srk[i].id);ciz()}}
+function ekle(){const l=document.getElementById('lnkIn'),a=document.getElementById('adIn'),m=l.value.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/),id=(m&&m[2].length===11)?m[2]:null;if(!id)return alert("Geçerli link gir!");srk.push({id:id,ad:a.value.trim()||"Parça ("+id+")"});cal(srk.length-1);l.value="";a.value=""}
+function sil(i){srk.splice(i,1);if(idx>=srk.length)idx=0;ciz()}
+function bgSec(){document.getElementById('bgF').click()}
+function resYuk(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sc=Math.min(1,500/im.width);c.width=im.width*sc;c.height=im.height*sc;const cx=c.getContext('2d');cx.fillStyle='#111';cx.fillRect(0,0,c.width,c.height);cx.strokeStyle='rgba(255,255,255,0.28)';cx.lineWidth=8;cx.drawImage(im,6,6,c.width-12,c.height-12);cx.strokeRect(4,4,c.width-8,c.height-8);const d=c.toDataURL('image/jpeg',0.82);document.body.style.backgroundImage=`url('${d}')`;localStorage.setItem('ozelArkaPlan',d)};im.src=ev.target.result};r.readAsDataURL(f)}
+function bgSif(){document.body.style.backgroundImage="none";localStorage.removeItem('ozelArkaPlan')}
+function bslDeg(){const y=prompt("Yeni başlık:",document.getElementById('bsl').innerText);if(y&&y.trim()){document.getElementById('bsl').innerText=y.trim();localStorage.setItem('ozelBaslik',y.trim())}}
+function disa(){navigator.clipboard.writeText(JSON.stringify(srk)).then(()=>alert("Liste kopyalandı!"))}
