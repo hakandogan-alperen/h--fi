@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kişisel Müzik Odam</title>
 <style>
-body{background:#121212 center/320px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:25px 15px;margin:0;min-height:100vh}
+body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:25px 15px;margin:0;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:-1}
 h1{color:#1db954;margin-bottom:20px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.9);background:rgba(0,0,0,.55);padding:8px 20px;border-radius:12px}
 .stage{display:flex;align-items:stretch;justify-content:center;gap:16px;width:100%;max-width:860px;margin-bottom:14px}
@@ -37,8 +37,8 @@ button{padding:12px 16px;border-radius:8px;border:none;background:#1db954;color:
 </div>
 <div class="eq-box" id="eqBox"></div>
 <div class="controls">
-    <input type="text" id="adInput" placeholder="Şarkı adı (İsteğe bağlı)" style="max-width:180px">
-    <input type="text" id="linkInput" placeholder="YouTube linkini buraya yapıştır...">
+    <input type="text" id="adInput" placeholder="Şarkı adı" style="max-width:160px">
+    <input type="text" id="linkInput" placeholder="YouTube linkini yapıştır...">
     <button onclick="sarkiEkle()">Listeye Ekle</button>
 </div>
 <div class="extra-controls">
@@ -66,12 +66,10 @@ function vuGuncelle(id,sev){const t=temalar[temaIdx],leds=document.getElementByI
 let sH=0,rH=0;
 setInterval(()=>{const t=temalar[temaIdx];if(micAktif&&analyser){analyser.getByteFrequencyData(dataArray);let b=0,tz=0;for(let i=0;i<15;i++)b+=dataArray[i];for(let i=15;i<40;i++)tz+=dataArray[i];sH=Math.min(100,(b/15)*.65);rH=Math.min(100,(tz/25)*.85);eqBars.forEach((bar,i)=>{const v=Math.min(100,(dataArray[i*2]/255)*100);bar.style.height=Math.max(6,v)+'%';bar.style.background=v>80?t.ust:v>50?t.orta:t.alt})}else if(caliyorMu){const v=Math.random()>.72?65+Math.random()*35:25+Math.random()*45;sH=v;rH=Math.max(15,Math.min(100,v+(Math.random()*24-12)));eqBars.forEach((bar,i)=>{const h=Math.max(8,Math.min(100,(Math.sin(Date.now()/140+i*.7)*25+35)+Math.random()*45));bar.style.height=h+'%';bar.style.background=h>80?t.ust:h>55?t.orta:t.alt})}else{sH=Math.max(0,sH-15);rH=Math.max(0,rH-15);eqBars.forEach(bar=>{bar.style.height='6%';bar.style.background=t.alt})}vuGuncelle('vuLeft',sH);vuGuncelle('vuRight',rH)},75);
 async function mikrofonModu(){const b=document.getElementById('micBtn');if(micAktif){micAktif=false;b.classList.remove('btn-mic-aktif');b.innerText='🎙️ Canlı Ses';return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ctx=new(window.AudioContext||window.webkitAudioContext)(),src=ctx.createMediaStreamSource(st);analyser=ctx.createAnalyser();analyser.fftSize=128;src.connect(analyser);dataArray=new Uint8Array(analyser.frequencyBinCount);micAktif=true;b.classList.add('btn-mic-aktif');b.innerText='🔴 Canlı Aktif'}catch(e){alert("Mikrofon izni verilmedi!")}}
-
 let bgKolaj=(localStorage.getItem('bgKolaj')!=='false');
 function bgStilUygula(){const btn=document.getElementById('bgModBtn');if(bgKolaj){document.body.style.backgroundSize='300px';document.body.style.backgroundRepeat='repeat';btn.innerText='🧩 Düzen: 10cm Kolaj'}else{document.body.style.backgroundSize='cover';document.body.style.backgroundRepeat='no-repeat';btn.innerText='🖼️ Düzen: Tam Ekran'}}
 function bgModDegistir(){bgKolaj=!bgKolaj;localStorage.setItem('bgKolaj',bgKolaj);bgStilUygula()}
 bgStilUygula();
-
 const bg=localStorage.getItem('ozelArkaPlan');if(bg)document.body.style.backgroundImage=`url('${bg}')`;
 const bsl=localStorage.getItem('ozelBaslik');if(bsl)document.getElementById('baslik').innerText=bsl;
 const tag=document.createElement('script');tag.src=["https://","www.youtube",".com/iframe_api"].join("");document.head.appendChild(tag);
@@ -83,3 +81,4 @@ function videoIdBul(u){const m=u.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch
 function sarkiEkle(){const l=document.getElementById('linkInput'),a=document.getElementById('adInput'),id=videoIdBul(l.value);if(!id){alert("Geçerli bir link gir!");return}sarkilar.push({id:id,ad:a.value.trim()||"Eklenen Parça ("+id+")"});calIndex(sarkilar.length-1);l.value="";a.value=""}
 function sarkiSil(i){sarkilar.splice(i,1);if(suAnkiIndex>=sarkilar.length)suAnkiIndex=0;listeyiCiz()}
 function arkaPlanSec(){document.getElementById('bgFile').click()}
+
