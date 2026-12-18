@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -21,7 +21,7 @@
 <body>
     <h1>🎧 Kişisel Müzik Odam</h1>
     <div class="player-box">
-        <iframe id="ytplayer" src="https://youtube.com" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="ytplayer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <div class="controls">
         <input type="text" id="adInput" placeholder="Şarkı adı (İsteğe bağlı)" style="max-width: 180px;">
@@ -30,6 +30,7 @@
     </div>
     <ul class="playlist" id="playlist"></ul>
     <script>
+        const tabanAdres = ["https://", "www.youtube", ".com/embed/"].join("");
         const varsayilan = [{ id: 'BX_iVb1s7p8', ad: 'Crystal Clear Sound Test | Ultimate Audiophile Quality' }];
         let sarkilar = JSON.parse(localStorage.getItem('benimListem')) || varsayilan;
 
@@ -50,7 +51,7 @@
         }
 
         function cal(id) {
-            document.getElementById('ytplayer').src = "https://youtube.com" + id + "?autoplay=1";
+            document.getElementById('ytplayer').src = tabanAdres + id + "?autoplay=1";
         }
 
         function sarkiEkle() {
@@ -71,6 +72,9 @@
         }
 
         listeyiCiz();
+        if (sarkilar.length > 0) {
+            document.getElementById('ytplayer').src = tabanAdres + sarkilar[0].id;
+        }
     </script>
 </body>
 </html>
