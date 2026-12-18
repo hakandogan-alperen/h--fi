@@ -1,188 +1,81 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kişisel Müzik Odam</title>
-    <style>
-        body { background-color: #121212; background-size: cover; background-position: center; background-attachment: fixed; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; min-height: 100vh; }
-        body::before { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: -1; }
-        h1 { color: #1db954; margin-bottom: 20px; cursor: pointer; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
-        
-        /* Player ve Yanlardaki VU Metre Duzeni */
-        .stage { display: flex; align-items: stretch; justify-content: center; gap: 18px; width: 100%; max-width: 860px; margin-bottom: 20px; }
-        .vu-panel { width: 42px; background: rgba(15, 15, 15, 0.9); border: 1px solid #333; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column-reverse; justify-content: space-between; gap: 4px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
-        .vu-led { width: 100%; height: 100%; border-radius: 3px; background: #222; transition: background 0.06s, box-shadow 0.06s; }
-        .vu-label { text-align: center; font-size: 11px; font-weight: bold; color: #888; margin-top: 4px; }
-
-        .player-box { flex: 1; max-width: 720px; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        #ytplayer { width: 100%; height: 100%; border: none; }
-
-        .controls, .extra-controls { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 860px; margin-bottom: 15px; }
-        input { flex: 1; min-width: 150px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: rgba(30,30,30,0.9); color: #fff; }
-        button { padding: 12px 16px; border-radius: 8px; border: none; background: #1db954; color: #000; font-weight: bold; cursor: pointer; }
-        .btn-sec { background: #333; color: #fff; border: 1px solid #555; }
-        .btn-sec:hover { background: #444; }
-        .btn-mic-aktif { background: #e53935 !important; color: #fff !important; border-color: #ff5252 !important; }
-        
-        .playlist { width: 100%; max-width: 860px; list-style: none; padding: 0; }
-        .playlist li { background: rgba(30,30,30,0.88); padding: 14px 18px; margin-bottom: 10px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid transparent; }
-        .playlist li:hover { background: rgba(50,50,50,0.95); }
-        .playlist li.aktif { border-left: 4px solid #1db954; background: rgba(29,185,84,0.18); }
-        .sil-btn { background: #e53935; color: #fff; padding: 5px 10px; font-size: 12px; margin-left: 10px; }
-
-        @media (max-width: 600px) {
-            .vu-panel { width: 24px; padding: 6px 3px; }
-            .stage { gap: 8px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kişisel Müzik Odam</title>
+<style>
+body{background:#121212 center/cover fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:25px 15px;margin:0;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:-1}
+h1{color:#1db954;margin-bottom:20px;cursor:pointer;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.stage{display:flex;align-items:stretch;justify-content:center;gap:16px;width:100%;max-width:860px;margin-bottom:20px}
+.vu-panel{width:38px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:4px;box-shadow:0 10px 25px rgba(0,0,0,.8)}
+.vu-led{width:100%;height:100%;border-radius:3px;background:#222;transition:background .06s,box-shadow .06s}
+.vu-label{text-align:center;font-size:11px;font-weight:bold;color:#888;margin-top:4px}
+.player-box{flex:1;max-width:720px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.8)}
+#ytplayer{width:100%;height:100%;border:none}
+.controls,.extra-controls{display:flex;flex-wrap:wrap;gap:10px;width:100%;max-width:860px;margin-bottom:15px}
+input{flex:1;min-width:140px;padding:12px;border-radius:8px;border:1px solid #444;background:rgba(30,30,30,.9);color:#fff}
+button{padding:12px 16px;border-radius:8px;border:none;background:#1db954;color:#000;font-weight:bold;cursor:pointer}
+.btn-sec{background:#333;color:#fff;border:1px solid #555}
+.btn-sec:hover{background:#444}
+.btn-mic-aktif{background:#e53935!important;color:#fff!important}
+.playlist{width:100%;max-width:860px;list-style:none;padding:0}
+.playlist li{background:rgba(30,30,30,.88);padding:14px 18px;margin-bottom:10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}
+.playlist li:hover{background:rgba(50,50,50,.95)}
+.playlist li.aktif{border-left:4px solid #1db954;background:rgba(29,185,84,.18)}
+.sil-btn{background:#e53935;color:#fff;padding:5px 10px;font-size:12px;margin-left:10px}
+@media(max-width:600px){.vu-panel{width:22px;padding:6px 3px}.stage{gap:8px}}
+</style>
 </head>
 <body>
-    <h1 id="baslik" onclick="baslikDegistir()" title="Değiştirmek için tıkla">🎧 Kişisel Müzik Odam</h1>
-    
-    <div class="stage">
-        <div class="vu-panel" id="vuLeft"><div class="vu-label">L</div></div>
-        <div class="player-box"><div id="ytplayer"></div></div>
-        <div class="vu-panel" id="vuRight"><div class="vu-label">R</div></div>
-    </div>
-
-    <div class="controls">
-        <input type="text" id="adInput" placeholder="Şarkı adı (İsteğe bağlı)" style="max-width: 180px;">
-        <input type="text" id="linkInput" placeholder="YouTube linkini buraya yapıştır...">
-        <button onclick="sarkiEkle()">Listeye Ekle</button>
-    </div>
-    <div class="extra-controls">
-        <button class="btn-sec" id="micBtn" onclick="mikrofonModu()">🎙️ Canlı Ses Modu (Mikrofon)</button>
-        <button class="btn-sec" onclick="arkaPlanSec()">🖼️ Arka Plan Resmi Seç</button>
-        <button class="btn-sec" onclick="arkaPlanSifirla()">🌑 Arka Planı Sıfırla</button>
-        <button class="btn-sec" onclick="listeDisaAktar()">📤 Listeyi Kopyala</button>
-        <button class="btn-sec" onclick="listeIceAktar()">📥 Liste Yükle</button>
-        <input type="file" id="bgFile" accept="image/*" style="display:none" onchange="resimYukle(event)">
-    </div>
-    <ul class="playlist" id="playlist"></ul>
-
-    <script>
-        const varsayilan = [{ id: 'BX_iVb1s7p8', ad: 'Crystal Clear Sound Test | Ultimate Audiophile Quality' }];
-        let sarkilar = JSON.parse(localStorage.getItem('benimListem')) || varsayilan;
-        let suAnkiIndex = 0;
-        let player;
-        let caliyorMu = false;
-        let micAktif = false;
-        let analyser, dataArray;
-        const LED_SAYISI = 18;
-
-        // VU Metre LED'lerini olustur
-        function vuOlustur(panelId) {
-            const panel = document.getElementById(panelId);
-            for (let i = 0; i < LED_SAYISI; i++) {
-                const led = document.createElement('div');
-                led.className = 'vu-led';
-                panel.appendChild(led);
-            }
-        }
-        vuOlustur('vuLeft');
-        vuOlustur('vuRight');
-
-        function vuGuncelle(panelId, seviye) {
-            const leds = document.getElementById(panelId).querySelectorAll('.vu-led');
-            const aktifSayi = Math.round((seviye / 100) * LED_SAYISI);
-            leds.forEach((led, idx) => {
-                if (idx < aktifSayi) {
-                    if (idx >= LED_SAYISI - 3) {
-                        led.style.background = '#ff1744';
-                        led.style.boxShadow = '0 0 8px #ff1744';
-                    } else if (idx >= LED_SAYISI - 7) {
-                        led.style.background = '#ffea00';
-                        led.style.boxShadow = '0 0 6px #ffea00';
-                    } else {
-                        led.style.background = '#00e676';
-                        led.style.boxShadow = '0 0 6px #00e676';
-                    }
-                } else {
-                    led.style.background = '#222';
-                    led.style.boxShadow = 'none';
-                }
-            });
-        }
-
-        // VU Metre Animasyon Dongusu
-        let solHedef = 0, sagHedef = 0;
-        setInterval(() => {
-            if (micAktif && analyser) {
-                analyser.getByteFrequencyData(dataArray);
-                let bas = 0, tiz = 0;
-                for (let i = 0; i < 15; i++) bas += dataArray[i];
-                for (let i = 15; i < 40; i++) tiz += dataArray[i];
-                solHedef = Math.min(100, (bas / 15) * 0.65);
-                sagHedef = Math.min(100, (tiz / 25) * 0.85);
-            } else if (caliyorMu) {
-                // Sarki calarken dinamik ritim simulasyonu
-                const vurus = Math.random() > 0.72 ? (65 + Math.random() * 35) : (25 + Math.random() * 45);
-                solHedef = vurus;
-                sagHedef = Math.max(15, Math.min(100, vurus + (Math.random() * 24 - 12)));
-            } else {
-                solHedef = Math.max(0, solHedef - 15);
-                sagHedef = Math.max(0, sagHedef - 15);
-            }
-            vuGuncelle('vuLeft', solHedef);
-            vuGuncelle('vuRight', sagHedef);
-        }, 75);
-
-        async function mikrofonModu() {
-            const btn = document.getElementById('micBtn');
-            if (micAktif) {
-                micAktif = false;
-                btn.classList.remove('btn-mic-aktif');
-                btn.innerText = '🎙️ Canlı Ses Modu (Mikrofon)';
-                return;
-            }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const source = audioCtx.createMediaStreamSource(stream);
-                analyser = audioCtx.createAnalyser();
-                analyser.fftSize = 128;
-                source.connect(analyser);
-                dataArray = new Uint8Array(analyser.frequencyBinCount);
-                micAktif = true;
-                btn.classList.add('btn-mic-aktif');
-                btn.innerText = '🔴 Canlı Ses Aktif (Durdur)';
-            } catch (err) {
-                alert("Mikrofon izni verilmedi. Otomatik ritim modu çalışmaya devam edecek!");
-            }
-        }
-
-        const kayitliBg = localStorage.getItem('ozelArkaPlan');
-        if (kayitliBg) document.body.style.backgroundImage = `url('${kayitliBg}')`;
-        const kayitliBaslik = localStorage.getItem('ozelBaslik');
-        if (kayitliBaslik) document.getElementById('baslik').innerText = kayitliBaslik;
-
-        const tag = document.createElement('script');
-        tag.src = ["https://", "www.youtube", ".com/iframe_api"].join("");
-        document.head.appendChild(tag);
-
-        function onYouTubeIframeAPIReady() {
-            player = new YT.Player('ytplayer', {
-                videoId: sarkilar.length > 0 ? sarkilar[0].id : 'BX_iVb1s7p8',
-                playerVars: { 'autoplay': 0, 'rel': 0 },
-                events: {
-                    'onStateChange': function(e) {
-                        caliyorMu = (e.data === 1); // 1 = Oynatiliyor
-                        if (e.data === 0) siradakiSarki();
-                    }
-                }
-            });
-        }
-
-        function listeyiCiz() {
-            const ul = document.getElementById('playlist');
-            ul.innerHTML = '';
-            sarkilar.forEach((s, i) => {
-                const li = document.createElement('li');
-                if (i === suAnkiIndex) li.classList.add('aktif');
-                li.innerHTML = `<span onclick="calIndex(${i})" style="flex:1;">${i === suAnkiIndex ? '🔊' : '🎵'} ${s.ad}</span><div><span onclick="calIndex(${i})">▶️ Çal</span><button class="sil-btn" onclick="sarkiSil(${i})">Sil</button></div>`;
-                ul.appendChild(li);
-            });
-            localStorage.setItem('benimListem', JSON.stringify(sarkilar));
-        }
+<h1 id="baslik" onclick="baslikDegistir()" title="Değiştirmek için tıkla">🎧 Kişisel Müzik Odam</h1>
+<div class="stage">
+    <div class="vu-panel" id="vuLeft"><div class="vu-label">L</div></div>
+    <div class="player-box"><div id="ytplayer"></div></div>
+    <div class="vu-panel" id="vuRight"><div class="vu-label">R</div></div>
+</div>
+<div class="controls">
+    <input type="text" id="adInput" placeholder="Şarkı adı (İsteğe bağlı)" style="max-width:180px">
+    <input type="text" id="linkInput" placeholder="YouTube linkini buraya yapıştır...">
+    <button onclick="sarkiEkle()">Listeye Ekle</button>
+</div>
+<div class="extra-controls">
+    <button class="btn-sec" id="micBtn" onclick="mikrofonModu()">🎙️ Canlı Ses Modu</button>
+    <button class="btn-sec" onclick="arkaPlanSec()">🖼️ Arka Plan Resmi Seç</button>
+    <button class="btn-sec" onclick="arkaPlanSifirla()">🌑 Arka Planı Sıfırla</button>
+    <button class="btn-sec" onclick="listeDisaAktar()">📤 Listeyi Kopyala</button>
+    <button class="btn-sec" onclick="listeIceAktar()">📥 Liste Yükle</button>
+    <input type="file" id="bgFile" accept="image/*" style="display:none" onchange="resimYukle(event)">
+</div>
+<ul class="playlist" id="playlist"></ul>
+<script>
+const varsayilan=[{id:'BX_iVb1s7p8',ad:'Crystal Clear Sound Test | Ultimate Audiophile Quality'}];
+let sarkilar=JSON.parse(localStorage.getItem('benimListem'))||varsayilan,suAnkiIndex=0,player,caliyorMu=false,micAktif=false,analyser,dataArray;
+const LED=18;
+['vuLeft','vuRight'].forEach(id=>{const p=document.getElementById(id);for(let i=0;i<LED;i++){const d=document.createElement('div');d.className='vu-led';p.appendChild(d)}});
+function vuGuncelle(id,sev){const leds=document.getElementById(id).querySelectorAll('.vu-led'),act=Math.round((sev/100)*LED);leds.forEach((l,i)=>{if(i<act){l.style.background=i>=LED-3?'#ff1744':i>=LED-7?'#ffea00':'#00e676';l.style.boxShadow='0 0 7px '+l.style.background}else{l.style.background='#222';l.style.boxShadow='none'}})}
+let sH=0,rH=0;
+setInterval(()=>{if(micAktif&&analyser){analyser.getByteFrequencyData(dataArray);let b=0,t=0;for(let i=0;i<15;i++)b+=dataArray[i];for(let i=15;i<40;i++)t+=dataArray[i];sH=Math.min(100,(b/15)*.65);rH=Math.min(100,(t/25)*.85)}else if(caliyorMu){const v=Math.random()>.72?65+Math.random()*35:25+Math.random()*45;sH=v;rH=Math.max(15,Math.min(100,v+(Math.random()*24-12)))}else{sH=Math.max(0,sH-15);rH=Math.max(0,rH-15)}vuGuncelle('vuLeft',sH);vuGuncelle('vuRight',rH)},75);
+async function mikrofonModu(){const b=document.getElementById('micBtn');if(micAktif){micAktif=false;b.classList.remove('btn-mic-aktif');b.innerText='🎙️ Canlı Ses Modu';return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ctx=new(window.AudioContext||window.webkitAudioContext)(),src=ctx.createMediaStreamSource(st);analyser=ctx.createAnalyser();analyser.fftSize=128;src.connect(analyser);dataArray=new Uint8Array(analyser.frequencyBinCount);micAktif=true;b.classList.add('btn-mic-aktif');b.innerText='🔴 Canlı Ses Aktif'}catch(e){alert("Mikrofon izni verilmedi, otomatik ritim modu aktif!")}}
+const bg=localStorage.getItem('ozelArkaPlan');if(bg)document.body.style.backgroundImage=`url('${bg}')`;
+const bsl=localStorage.getItem('ozelBaslik');if(bsl)document.getElementById('baslik').innerText=bsl;
+const tag=document.createElement('script');tag.src=["https://","www.youtube",".com/iframe_api"].join("");document.head.appendChild(tag);
+function onYouTubeIframeAPIReady(){player=new YT.Player('ytplayer',{videoId:sarkilar.length?sarkilar[0].id:'BX_iVb1s7p8',playerVars:{autoplay:0,rel:0},events:{onStateChange:e=>{caliyorMu=(e.data===1);if(e.data===0)siradakiSarki()}}})}
+function listeyiCiz(){const ul=document.getElementById('playlist');ul.innerHTML='';sarkilar.forEach((s,i)=>{const li=document.createElement('li');if(i===suAnkiIndex)li.classList.add('aktif');li.innerHTML=`<span onclick="calIndex(${i})" style="flex:1">${i===suAnkiIndex?'🔊':'🎵'} ${s.ad}</span><div><span onclick="calIndex(${i})">▶️ Çal</span><button class="sil-btn" onclick="sarkiSil(${i})">Sil</button></div>`;ul.appendChild(li)});localStorage.setItem('benimListem',JSON.stringify(sarkilar))}
+function calIndex(i){if(i<0||i>=sarkilar.length)return;suAnkiIndex=i;if(player&&player.loadVideoById)player.loadVideoById(sarkilar[i].id);listeyiCiz()}
+function siradakiSarki(){if(sarkilar.length)calIndex((suAnkiIndex+1)%sarkilar.length)}
+function videoIdBul(u){const m=u.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);return(m&&m[2].length===11)?m[2]:null}
+function sarkiEkle(){const l=document.getElementById('linkInput'),a=document.getElementById('adInput'),id=videoIdBul(l.value);if(!id){alert("Geçerli bir YouTube linki gir!");return}sarkilar.push({id:id,ad:a.value.trim()||"Eklenen Parça ("+id+")"});calIndex(sarkilar.length-1);l.value="";a.value=""}
+function sarkiSil(i){sarkilar.splice(i,1);if(suAnkiIndex>=sarkilar.length)suAnkiIndex=0;listeyiCiz()}
+function arkaPlanSec(){document.getElementById('bgFile').click()}
+function resimYukle(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{document.body.style.backgroundImage=`url('${ev.target.result}')`;try{localStorage.setItem('ozelArkaPlan',ev.target.result)}catch(err){alert("Resim büyük olduğu için kaydedilemedi, daha küçük bir görsel seç.")}};r.readAsDataURL(f)}
+function arkaPlanSifirla(){document.body.style.backgroundImage="none";localStorage.removeItem('ozelArkaPlan')}
+function baslikDegistir(){const y=prompt("Yeni başlık:",document.getElementById('baslik').innerText);if(y&&y.trim()){document.getElementById('baslik').innerText=y.trim();localStorage.setItem('ozelBaslik',y.trim())}}
+function listeDisaAktar(){navigator.clipboard.writeText(JSON.stringify(sarkilar)).then(()=>alert("Liste kopyalandı!"))}
+function listeIceAktar(){const v=prompt("Kopyaladığın liste kodunu yapıştır:");if(!v)return;try{const l=JSON.parse(v);if(Array.isArray(l)){sarkilar=l;suAnkiIndex=0;listeyiCiz();calIndex(0)}}catch(e){alert("Hatalı kod!")}}
+listeyiCiz();
+</script>
+</body>
+</html>
 
