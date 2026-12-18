@@ -56,4 +56,3 @@ function ciz(){const ul=document.getElementById('playlist');ul.innerHTML='';sark
 function calIndex(i){if(i>=0&&i<sarkilar.length){idx=i;if(player&&player.loadVideoById)player.loadVideoById(sarkilar[i].id);ciz()}}
 function sarkiEkle(){const l=document.getElementById('linkInput'),a=document.getElementById('adInput'),m=l.value.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/),id=(m&&m[2].length===11)?m[2]:null;if(!id)return alert("Geçerli bir link gir!");sarkilar.push({id:id,ad:a.value.trim()||"Parça ("+id+")"});calIndex(sarkilar.length-1);l.value="";a.value=""}
 function sil(i){sarkilar.splice(i,1);if(idx>=sarkilar.length)idx=0;ciz()}
-function arkaPlanSec(){document.getElementById('bgFile').click()}
