@@ -1,7 +1,12 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Müzik Odam</title>
 <style>
-body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px 10px;margin:0;min-height:100vh}
+body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:42px 10px 16px;margin:0;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:-1}
+.top{position:fixed;top:0;left:0;right:0;height:34px;background:rgba(10,10,10,.92);border-bottom:1px solid #333;display:flex;align-items:center;z-index:9}
+.mq{flex:1;overflow:hidden;white-space:nowrap;cursor:pointer;padding:0 10px;color:#1db954;font-weight:bold;font-size:14px}
+.mq span{display:inline-block;padding-left:100%;animation:kay 18s linear infinite}
+@keyframes kay{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.clk{padding:0 14px;font-weight:bold;font-size:14px;color:#fff;border-left:1px solid #333;font-family:monospace}
 h1{color:#1db954;margin-bottom:12px;cursor:pointer;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:12px}
 .st{display:flex;align-items:stretch;justify-content:center;gap:10px;width:100%;max-width:860px;margin-bottom:10px}
 .vu{width:30px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 4px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:3px}
@@ -17,6 +22,7 @@ ul{width:100%;max-width:860px;list-style:none;padding:0}
 li{background:rgba(25,25,25,.9);padding:10px 14px;margin-bottom:7px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}
 li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sl{background:#e53935;color:#fff;padding:4px 8px;font-size:12px;margin-left:8px}
 </style></head><body>
+<div class="top"><div class="mq" onclick="kyD()" title="Yazıyı değiştirmek için tıkla"><span id="ky">🎵 Kişisel Müzik Odama Hoş Geldiniz! Yazıyı değiştirmek için üzerine tıklayın...</span></div><div class="clk" id="ck">00:00:00</div></div>
 <h1 id="bs" onclick="bsD()">🎧 Kişisel Müzik Odam</h1>
 <div class="st"><div class="vu" id="vL"><div class="lb">L</div></div><div class="bx"><div id="yt"></div></div><div class="vu" id="vR"><div class="lb">R</div></div></div>
 <div class="eq" id="eq"></div>
@@ -27,6 +33,9 @@ li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sl{backgroun
 const V=[["BX_iVb1s7p8","Crystal Clear Sound Test"],["XLEmwPUT_sI","Parça 2"],["l5TMjYj-8MQ","Parça 3"],["kBUWSJhzTD4","Parça 4"],["4AWJBMawRZk","Parça 5"],["yzTuBuRdAyA","808 basss"],["oOT2-OTebx0","LİMİT YOK"],["JYeTOFkS3L0","CAZZ"],["REGGYO7fid4","DÜŞEN BİR YAPRAK"],["T6fEY6sTDHw","İSTANBUL SOKAKLAR"],["shTy7opKaNE","BİR GARİB YOLCUYUM"],["XIF06YKjKCA","HAN SARHOŞ HANCI SARHOŞ"],["sqanQrZVB04","bir kadın tanıdım müslüm"],["C2o7rrbEtSw","TÜRKCE POP"],["lsGC9GwgYVg","FIRANSIZ"]].map(x=>({id:x[0],ad:x[1]}));
 let S=JSON.parse(localStorage.getItem('benimListem'))||V,I=0,P,Y=0,M=0,A,D,C=+localStorage.getItem('vuTema')||0,K=localStorage.getItem('bgKolaj')!=='false',R=0,N=0,T=0;
 const TC=[['#00e676','#ffea00','#ff1744'],['#00e5ff','#d500f9','#ff1744'],['#ff9100','#ffd740','#ff3d00'],['#2979ff','#00e5ff','#fff']];
+setInterval(()=>ck.innerText=new Date().toLocaleTimeString('tr-TR'),1000);
+if(localStorage.getItem('kayanYazi'))ky.innerText=localStorage.getItem('kayanYazi');
+function kyD(){let y=prompt("Kayan yazı metni:",ky.innerText);if(y?.trim()){ky.innerText=y.trim();localStorage.setItem('kayanYazi',y.trim())}}
 function clD(){C=(C+1)%4;localStorage.setItem('vuTema',C)}
 function shD(){R=!R;sh.classList.toggle('on',R);sh.innerText=R?'🔀 Açık':'🔀 Karışık'}
 function tmA(){if(T){clearInterval(T);T=0;tm.classList.remove('on');tm.innerText='⏱️ Süre';return}let d=+prompt("Dakika?","30");if(!d)return;N=d*60;tm.classList.add('on');T=setInterval(()=>{N--;tm.innerText=`⏱️ ${Math.floor(N/60)}:${('0'+N%60).slice(-2)}`;if(N<=0){clearInterval(T);T=0;P?.pauseVideo?.();tm.classList.remove('on');tm.innerText='⏱️ Süre'}},1000)}
