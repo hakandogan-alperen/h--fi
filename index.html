@@ -5,8 +5,7 @@ body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-se
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:-1}
 .top{position:fixed;top:0;left:0;right:0;height:34px;background:rgba(10,10,10,.94);border-bottom:1px solid #333;display:flex;align-items:center;z-index:9}
 .mq{flex:1;overflow:hidden;white-space:nowrap;cursor:pointer;padding:0 10px;color:#1db954;font-weight:bold;font-size:14px}
-.mq span{display:inline-block;padding-left:100%;animation:kay 18s linear infinite}
-@keyframes kay{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.mq span{display:inline-block;padding-left:100%;animation:kay 18s linear infinite}@keyframes kay{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 .hv,.clk{padding:0 10px;font-weight:bold;font-size:13px;color:#fff;border-left:1px solid #333;white-space:nowrap}.clk{font-family:monospace}
 h1{color:#1db954;margin-bottom:12px;cursor:pointer;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:12px}
 .st{display:flex;align-items:stretch;justify-content:center;gap:10px;width:100%;max-width:860px;margin-bottom:10px}
@@ -28,7 +27,7 @@ li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sl{backgroun
 <div class="st"><div class="vu" id="vL"><div class="lb">L</div></div><div class="bx"><div id="yt"></div></div><div class="vu" id="vR"><div class="lb">R</div></div></div>
 <div class="eq" id="eq"></div>
 <div class="rw"><input id="aI" placeholder="Şarkı adı" style="max-width:130px"><input id="lI" placeholder="YouTube linki..."><button onclick="ek()">Ekle</button></div>
-<div class="rw"><button class="sc" id="md" onclick="mdD()">📻 Radyo</button><button class="sc" id="sh" onclick="shD()">🔀 Karışık</button><button class="sc" id="tm" onclick="tmA()">⏱️ Süre</button><button class="sc" id="cl" onclick="clD()">🎨 Renk</button><button class="sc" id="mc" onclick="mcA()">🎙️ Ses</button><button class="sc" id="bm" onclick="bmD()">🧩 Kolaj</button><button class="sc" onclick="bgS()">🖼️ Foto</button><button class="sc" onclick="bgR()">🌑 Sıfırla</button><button class="sc" onclick="cp()">📤 Kopyala</button><button class="sc" onclick="ld()">📥 Yükle</button><input type="file" id="bF" accept="image/*" style="display:none" onchange="rY(event)"></div>
+<div class="rw"><button class="sc" id="md" onclick="mdD()">📻 Radyo</button><button class="sc" id="sh" onclick="shD()">🔀 Karışık</button><button class="sc" id="tm" onclick="tmA()">⏱️ Süre</button><button class="sc" id="cl" onclick="clD()">🎨 Renk</button><button class="sc" id="mc" onclick="mcA()">🎙️ Ses</button><button class="sc" id="bm" onclick="bmD()">🧩 Kolaj</button><button class="sc" onclick="bgS()">🖼️ Foto</button><button class="sc" onclick="bgR()">🌑 Sıfırla</button><button class="sc" onclick="cp()">📤 Kopyala</button><button class="sc" id="ld" onclick="ld()">📥 Yükle</button><input type="file" id="bF" accept="image/*" style="display:none" onchange="rY(event)"></div>
 <ul id="ls"></ul>
 <script>
 const V=[["BX_iVb1s7p8","Crystal Clear Sound Test"],["XLEmwPUT_sI","Parça 2"],["l5TMjYj-8MQ","Parça 3"],["kBUWSJhzTD4","Parça 4"],["4AWJBMawRZk","Parça 5"],["yzTuBuRdAyA","808 basss"],["oOT2-OTebx0","LİMİT YOK"],["JYeTOFkS3L0","CAZZ"],["REGGYO7fid4","DÜŞEN BİR YAPRAK"],["T6fEY6sTDHw","İSTANBUL SOKAKLAR"],["shTy7opKaNE","BİR GARİB YOLCUYUM"],["XIF06YKjKCA","HAN SARHOŞ HANCI SARHOŞ"],["sqanQrZVB04","bir kadın tanıdım müslüm"],["C2o7rrbEtSw","TÜRKCE POP"],["lsGC9GwgYVg","FIRANSIZ"]].map(x=>({id:x[0],ad:x[1]}));
@@ -36,26 +35,21 @@ const RD=[["jfKfPfyJRdk","📻 Lo-Fi Chill Canlı"],["4xDzrJKXOOY","📻 Synthwa
 let S=JSON.parse(localStorage.getItem('benimListem'))||V,I=0,P,Y=0,M=0,A,D,C=+localStorage.getItem('vuTema')||0,K=localStorage.getItem('bgKolaj')!=='false',R=0,N=0,T=0,RM=0;
 const TC=[['#00e676','#ffea00','#ff1744'],['#00e5ff','#d500f9','#ff1744'],['#ff9100','#ffd740','#ff3d00'],['#2979ff','#00e5ff','#fff']];
 setInterval(()=>ck.innerText=new Date().toLocaleTimeString('tr-TR'),1000);
-fetch(["https://api.","https://open-meteo.com"].join("")).then(r=>r.json()).then(d=>{if(d.current_weather)hv.innerText=`🌤️ Bursa ${Math.round(d.current_weather.temperature)}°C`}).catch(()=>{});
+fetch(["https://open-meteo.com"].join("")).then(r=>r.json()).then(d=>{if(d.current_weather)hv.innerText=`🌤️ Bursa ${Math.round(d.current_weather.temperature)}°C`}).catch(()=>{});
 if(localStorage.getItem('kayanYazi'))ky.innerText=localStorage.getItem('kayanYazi');
 function kyD(){let y=prompt("Kayan yazı:",ky.innerText);if(y?.trim()){ky.innerText=y.trim();localStorage.setItem('kayanYazi',y.trim())}}
 function mdD(){RM=!RM;md.classList.toggle('on',RM);md.innerText=RM?'🎵 Listem':'📻 Radyo';I=0;cz();go(0)}
 function clD(){C=(C+1)%4;localStorage.setItem('vuTema',C)}
 function shD(){R=!R;sh.classList.toggle('on',R);sh.innerText=R?'🔀 Açık':'🔀 Karışık'}
 function tmA(){if(T){clearInterval(T);T=0;tm.classList.remove('on');tm.innerText='⏱️ Süre';return}let d=+prompt("Dakika?","30");if(!d)return;N=d*60;tm.classList.add('on');T=setInterval(()=>{N--;tm.innerText=`⏱️ ${Math.floor(N/60)}:${('0'+N%60).slice(-2)}`;if(N<=0){clearInterval(T);T=0;P?.pauseVideo?.();tm.classList.remove('on');tm.innerText='⏱️ Süre'}},1000)}
-['vL','vR'].forEach(i=>{for(let j=0;j<16;j++)document.getElementById(i).innerHTML+='<div class="ld"></div>'});
-for(let j=0;j<16;j++)eq.innerHTML+='<div class="br"></div>';const B=eq.querySelectorAll('.br');
+['vL','vR'].forEach(i=>{for(let j=0;j<16;j++)document.getElementById(i).innerHTML+='<div class="ld"></div>'});for(let j=0;j<16;j++)eq.innerHTML+='<div class="br"></div>';const B=eq.querySelectorAll('.br');
 function vu(i,s){let t=TC[C],l=document.getElementById(i).querySelectorAll('.ld'),a=Math.round(s*16/100);l.forEach((e,j)=>e.style.background=j<a?(j>13?t[2]:j>9?t[1]:t[0]):'#222')}
 let sH=0,rH=0;setInterval(()=>{let t=TC[C];if(M&&A){A.getByteFrequencyData(D);sH=Math.min(100,D[2]/2.5);rH=Math.min(100,D[18]/2.5);B.forEach((r,i)=>{let v=Math.min(100,D[i*2]/2.55);r.style.height=Math.max(6,v)+'%';r.style.background=v>80?t[2]:v>50?t[1]:t[0]})}else if(Y){sH=Math.random()>.7?70+Math.random()*30:25+Math.random()*40;rH=Math.max(15,Math.min(100,sH+Math.random()*20-10));B.forEach((r,i)=>{let h=Math.max(8,Math.min(100,Math.sin(Date.now()/140+i)*25+35+Math.random()*45));r.style.height=h+'%';r.style.background=h>80?t[2]:h>55?t[1]:t[0]})}else{sH=Math.max(0,sH-15);rH=Math.max(0,rH-15);B.forEach(r=>{r.style.height='6%';r.style.background=t[0]})}vu('vL',sH);vu('vR',rH)},75);
 async function mcA(){if(M){M=0;mc.classList.remove('rd');mc.innerText='🎙️ Ses';return}try{let s=await navigator.mediaDevices.getUserMedia({audio:1}),x=new AudioContext(),r=x.createMediaStreamSource(s);A=x.createAnalyser();A.fftSize=128;r.connect(A);D=new Uint8Array(A.frequencyBinCount);M=1;mc.classList.add('rd');mc.innerText='🔴 Ses'}catch(e){alert("İzin yok!")}}
-function bmS(){document.body.style.backgroundSize=K?'300px':'cover';document.body.style.backgroundRepeat=K?'repeat':'no-repeat';bm.innerText=K?'🧩 Kolaj':'🖼️ Tam'}
-function bmD(){K=!K;localStorage.setItem('bgKolaj',K);bmS()}bmS();
-if(localStorage.getItem('ozelArkaPlan'))document.body.style.backgroundImage=`url('${localStorage.getItem('ozelArkaPlan')}')`;
-if(localStorage.getItem('ozelBaslik'))bs.innerText=localStorage.getItem('ozelBaslik');
-let g=document.createElement('script');g.src=["https://","www.youtube",".com/iframe_api"].join("");document.head.appendChild(g);
-function onYouTubeIframeAPIReady(){P=new YT.Player('yt',{videoId:S[0]?.id||'BX_iVb1s7p8',playerVars:{autoplay:0,rel:0},events:{onStateChange:e=>{Y=e.data===1;let L=RM?RD:S;if(e.data===0&&L.length)go(R&&L.length>1?Math.floor(Math.random()*L.length):(I+1)%L.length)}}})}
+function bmS(){document.body.style.backgroundSize=K?'300px':'cover';document.body.style.backgroundRepeat=K?'repeat':'no-repeat';bm.innerText=K?'🧩 Kolaj':'🖼️ Tam'}function bmD(){K=!K;localStorage.setItem('bgKolaj',K);bmS()}bmS();
+if(localStorage.getItem('ozelArkaPlan'))document.body.style.backgroundImage=`url('${localStorage.getItem('ozelArkaPlan')}')`;if(localStorage.getItem('ozelBaslik'))bs.innerText=localStorage.getItem('ozelBaslik');
+let g=document.createElement('script');g.src=["https://","www.youtube",".com/iframe_api"].join("");document.head.appendChild(g);function onYouTubeIframeAPIReady(){P=new YT.Player('yt',{videoId:S[0]?.id||'BX_iVb1s7p8',playerVars:{autoplay:0,rel:0},events:{onStateChange:e=>{Y=e.data===1;let L=RM?RD:S;if(e.data===0&&L.length)go(R&&L.length>1?Math.floor(Math.random()*L.length):(I+1)%L.length)}}})}
 function cz(){let L=RM?RD:S;ls.innerHTML=L.map((s,i)=>`<li class="${i===I?'ak':''}"><span onclick="go(${i})" style="flex:1">${i===I?'🔊':(RM?'📻':'🎵')} ${s.ad}</span><div><span onclick="go(${i})">▶️</span>${RM?'':`<button class="sl" onclick="dl(${i})">Sil</button>`}</div></li>`).join('');if(!RM)localStorage.setItem('benimListem',JSON.stringify(S))}
 function go(i){let L=RM?RD:S;if(L[i]){I=i;P?.loadVideoById?.(L[i].id);cz()}}
 function ek(){if(RM)mdD();let m=lI.value.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/),id=m&&m[2].length===11?m[2]:0;if(!id)return alert("Geçerli link gir!");S.push({id,ad:aI.value.trim()||"Parça ("+id+")"});go(S.length-1);lI.value="";aI.value=""}
-function dl(i){S.splice(i,1);if(I>=S.length)I=0;cz()}
-function bgS(){bF.click()}
+function dl(i){S.splice(i,1);if(I>=S.length)I=0;cz()}function bgS(){bF.click()}
