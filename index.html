@@ -4,30 +4,23 @@
 body{background:#121212 center/300px repeat fixed;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:42px 10px 16px;margin:0;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:-1}
 .top{position:fixed;top:0;left:0;right:0;height:34px;background:rgba(10,10,10,.94);border-bottom:1px solid #333;display:flex;align-items:center;z-index:9}
-.mq{flex:1;overflow:hidden;white-space:nowrap;cursor:pointer;padding:0 10px;color:#1db954;font-weight:bold;font-size:14px}
-.mq span{display:inline-block;padding-left:100%;animation:kay 18s linear infinite}@keyframes kay{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.mq{flex:1;overflow:hidden;white-space:nowrap;cursor:pointer;padding:0 10px;color:#1db954;font-weight:bold;font-size:14px}.mq span{display:inline-block;padding-left:100%;animation:kay 18s linear infinite}@keyframes kay{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 .hv,.clk{padding:0 10px;font-weight:bold;font-size:13px;color:#fff;border-left:1px solid #333;white-space:nowrap}.clk{font-family:monospace}
 h1{color:#1db954;margin-bottom:12px;cursor:pointer;background:rgba(0,0,0,.6);padding:8px 16px;border-radius:12px}
 .st{display:flex;align-items:stretch;justify-content:center;gap:10px;width:100%;max-width:860px;margin-bottom:10px}
-.vu{width:30px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 4px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:3px}
-.ld{width:100%;height:100%;border-radius:3px;background:#222}.lb{text-align:center;font-size:11px;font-weight:bold;color:#888}
+.vu{width:30px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 4px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:3px}.ld{width:100%;height:100%;border-radius:3px;background:#222}.lb{text-align:center;font-size:11px;font-weight:bold;color:#888}
 .bx{flex:1;max-width:720px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}#yt{width:100%;height:100%;border:none}
-.eq{width:100%;max-width:860px;height:42px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 10px;box-sizing:border-box;display:flex;align-items:flex-end;gap:4px;margin-bottom:10px}
-.br{flex:1;height:6%;background:#00e676;border-radius:3px 3px 0 0;transition:height .08s}
-.rw{display:flex;flex-wrap:wrap;gap:6px;width:100%;max-width:860px;margin-bottom:10px}
-input{flex:1;min-width:110px;padding:10px;border-radius:8px;border:1px solid #444;background:rgba(25,25,25,.92);color:#fff}
-button{padding:9px 11px;border-radius:8px;border:none;background:#1db954;color:#000;font-weight:bold;cursor:pointer}
-.sc{background:rgba(35,35,35,.92);color:#fff;border:1px solid #555}.on{background:#1db954!important;color:#000!important}.rd{background:#e53935!important;color:#fff!important}
-ul{width:100%;max-width:860px;list-style:none;padding:0}
-li{background:rgba(25,25,25,.9);padding:10px 14px;margin-bottom:7px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}
-li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sl{background:#e53935;color:#fff;padding:4px 8px;font-size:12px;margin-left:8px}
+.eq{width:100%;max-width:860px;height:42px;background:rgba(15,15,15,.92);border:1px solid #333;border-radius:10px;padding:6px 10px;box-sizing:border-box;display:flex;align-items:flex-end;gap:4px;margin-bottom:10px}.br{flex:1;height:6%;background:#00e676;border-radius:3px 3px 0 0;transition:height .08s}
+.rw{display:flex;flex-wrap:wrap;gap:6px;width:100%;max-width:860px;margin-bottom:10px}input{flex:1;min-width:110px;padding:10px;border-radius:8px;border:1px solid #444;background:rgba(25,25,25,.92);color:#fff}
+button{padding:9px 11px;border-radius:8px;border:none;background:#1db954;color:#000;font-weight:bold;cursor:pointer}.sc{background:rgba(35,35,35,.92);color:#fff;border:1px solid #555}.on{background:#1db954!important;color:#000!important}.rd{background:#e53935!important;color:#fff!important}
+ul{width:100%;max-width:860px;list-style:none;padding:0}li{background:rgba(25,25,25,.9);padding:10px 14px;margin-bottom:7px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-left:4px solid transparent}li.ak{border-left:4px solid #1db954;background:rgba(29,185,84,.25)}.sl{background:#e53935;color:#fff;padding:4px 8px;font-size:12px;margin-left:8px}
 </style></head><body>
 <div class="top"><div class="mq" onclick="kyD()"><span id="ky">🎵 Kişisel Müzik Odama Hoş Geldiniz! Yazıyı değiştirmek için tıklayın...</span></div><div class="hv" id="hv">🌤️ Bursa --°C</div><div class="clk" id="ck">00:00:00</div></div>
 <h1 id="bs" onclick="bsD()">🎧 Kişisel Müzik Odam</h1>
 <div class="st"><div class="vu" id="vL"><div class="lb">L</div></div><div class="bx"><div id="yt"></div></div><div class="vu" id="vR"><div class="lb">R</div></div></div>
 <div class="eq" id="eq"></div>
 <div class="rw"><input id="aI" placeholder="Şarkı adı" style="max-width:130px"><input id="lI" placeholder="YouTube linki..."><button onclick="ek()">Ekle</button></div>
-<div class="rw"><button class="sc" id="md" onclick="mdD()">📻 Radyo</button><button class="sc" id="sh" onclick="shD()">🔀 Karışık</button><button class="sc" id="tm" onclick="tmA()">⏱️ Süre</button><button class="sc" id="cl" onclick="clD()">🎨 Renk</button><button class="sc" id="mc" onclick="mcA()">🎙️ Ses</button><button class="sc" id="bm" onclick="bmD()">🧩 Kolaj</button><button class="sc" onclick="bgS()">🖼️ Foto</button><button class="sc" onclick="bgR()">🌑 Sıfırla</button><button class="sc" onclick="cp()">📤 Kopyala</button><button class="sc" id="ld" onclick="ld()">📥 Yükle</button><input type="file" id="bF" accept="image/*" style="display:none" onchange="rY(event)"></div>
+<div class="rw"><button class="sc" id="md" onclick="mdD()">📻 Radyo</button><button class="sc" id="sh" onclick="shD()">🔀 Karışık</button><button class="sc" id="tm" onclick="tmA()">⏱️ Süre</button><button class="sc" id="cl" onclick="clD()">🎨 Renk</button><button class="sc" id="mc" onclick="mcA()">🎙️ Ses</button><button class="sc" id="bm" onclick="bmD()">🧩 Kolaj</button><button class="sc" onclick="bgS()">🖼️ Foto</button><button class="sc" onclick="bgR()">🌑 Sıfırla</button><button class="sc" onclick="cp()">📤 Kopyala</button><button class="sc" onclick="ld()">📥 Yükle</button><input type="file" id="bF" accept="image/*" style="display:none" onchange="rY(event)"></div>
 <ul id="ls"></ul>
 <script>
 const V=[["BX_iVb1s7p8","Crystal Clear Sound Test"],["XLEmwPUT_sI","Parça 2"],["l5TMjYj-8MQ","Parça 3"],["kBUWSJhzTD4","Parça 4"],["4AWJBMawRZk","Parça 5"],["yzTuBuRdAyA","808 basss"],["oOT2-OTebx0","LİMİT YOK"],["JYeTOFkS3L0","CAZZ"],["REGGYO7fid4","DÜŞEN BİR YAPRAK"],["T6fEY6sTDHw","İSTANBUL SOKAKLAR"],["shTy7opKaNE","BİR GARİB YOLCUYUM"],["XIF06YKjKCA","HAN SARHOŞ HANCI SARHOŞ"],["sqanQrZVB04","bir kadın tanıdım müslüm"],["C2o7rrbEtSw","TÜRKCE POP"],["lsGC9GwgYVg","FIRANSIZ"]].map(x=>({id:x[0],ad:x[1]}));
@@ -35,7 +28,7 @@ const RD=[["jfKfPfyJRdk","📻 Lo-Fi Chill Canlı"],["4xDzrJKXOOY","📻 Synthwa
 let S=JSON.parse(localStorage.getItem('benimListem'))||V,I=0,P,Y=0,M=0,A,D,C=+localStorage.getItem('vuTema')||0,K=localStorage.getItem('bgKolaj')!=='false',R=0,N=0,T=0,RM=0;
 const TC=[['#00e676','#ffea00','#ff1744'],['#00e5ff','#d500f9','#ff1744'],['#ff9100','#ffd740','#ff3d00'],['#2979ff','#00e5ff','#fff']];
 setInterval(()=>ck.innerText=new Date().toLocaleTimeString('tr-TR'),1000);
-fetch(["https://open-meteo.com"].join("")).then(r=>r.json()).then(d=>{if(d.current_weather)hv.innerText=`🌤️ Bursa ${Math.round(d.current_weather.temperature)}°C`}).catch(()=>{});
+fetch(["https://api.","open-meteo.com","/v1/forecast?latitude=40.22&longitude=28.86&current_weather=true"].join("")).then(r=>r.json()).then(d=>{if(d.current_weather)hv.innerText=`🌤️ Bursa ${Math.round(d.current_weather.temperature)}°C`}).catch(()=>{});
 if(localStorage.getItem('kayanYazi'))ky.innerText=localStorage.getItem('kayanYazi');
 function kyD(){let y=prompt("Kayan yazı:",ky.innerText);if(y?.trim()){ky.innerText=y.trim();localStorage.setItem('kayanYazi',y.trim())}}
 function mdD(){RM=!RM;md.classList.toggle('on',RM);md.innerText=RM?'🎵 Listem':'📻 Radyo';I=0;cz();go(0)}
